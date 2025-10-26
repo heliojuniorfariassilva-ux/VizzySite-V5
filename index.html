@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Vizzy - Juno: New Origins (v5)</title>
+    <style>
+        body { font-family: monospace; background: #1a1a2e; color: #e0e0e0; padding: 5px; }
+        h1 { text-align: center; color: #00d4ff; font-size: 1.3em; }
+        h2 { color: #00d4ff; font-size: 1.2em; }
+        h3 { color: #00d4ff; font-size: 1em; margin-left: 15px; }
+        ol { padding-left: 15px; }
+        li { background: #0f3460; margin: 3px 0; padding: 5px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
+        .subdivision { margin-left: 30px; }
+        .intro, .intro-note { border: 1px solid #00d4ff; padding: 5px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Documentação Vizzy - Juno: New Origins (v5)</h1>
+    <div class="intro">
+        <h2>Sobre Juno: New Origins e Vizzy</h2>
+        <p>Juno: New Origins é um jogo de simulação espacial onde jogadores constroem e pilotam naves com física realista, explorando planetas e realizando missões em um sistema solar fictício.</p>
+        <p>Vizzy é a ferramenta de programação visual do Juno: New Origins, usada para automatizar naves com scripts visuais, controlando ações como navegação, estágios e eventos (ex.: colisões, órbitas).</p>
+    </div>
+    <div class="intro-note">
+        <h2>Convenções de Notação</h2>
+        <ul>
+            <li><strong>...</strong>: Indica um espaço onde qualquer valor ou expressão pode ser inserido.</li>
+            <li><strong>[...]</strong>: Indica que apenas opções pré-programadas no Vizzy podem ser usadas.</li>
+            <li><strong>|</strong>: Indica que um bloco de código pode ser inserido na área.</li>
+            <li><strong>|| (opção do jogo)</strong>: Indica uma funcionalidade específica do Vizzy, como criar variáveis ou expressões.</li>
+        </ul>
+    </div>
+
+    <section id="program-flow">
+        <h2>1. Program Flow</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>Wait [...] seconds</li>
+            <li>Wait until [...]</li>
+            <li>Repeat [...] |</li>
+            <li>While [true...] |</li>
+            <li>For [...] from [...] to [...] by [...] |</li>
+            <li>If [...] then |</li>
+            <li>Else if [...] then |</li>
+            <li>Else |</li>
+            <li>Display [text...]</li>
+            <li>Local log [text...]</li>
+            <li>Flight log [text...] [true]</li>
+            <li>Break</li>
+            <li># [comment text...]</li>
+        </ol>
+    </section>
+
+    <section id="operators">
+        <h2>2. Operators</h2>
+        <div class="note">Veja Convenções de Notação. Apenas números ou sensores são permitidos em [...], exceto onde especificado.</div>
+        <ol type="A">
+            <li>[...] + [...]</li>
+            <li>[...] - [...]</li>
+            <li>[...] / [...]</li>
+            <li>[...] * [...]</li>
+            <li>[...] ^ [...]</li>
+            <li>[...] % [...]</li>
+            <li>random [...] to [...]</li>
+            <li>min of [...] and [...]</li>
+            <li>max of [...] and [...]</li>
+            <li>[...] and [...]</li>
+            <li>[...] or [...]</li>
+            <li>not [...]</li>
+            <li>[...] = [...]</li>
+            <li>[...] &lt; [...]</li>
+            <li>[...] &lt;= [...]</li>
+            <li>[...] &gt; [...]</li>
+            <li>[...] &gt;= [...]</li>
+            <li>[...] Of [...]</li>
+            <li>Atan2 Of [Y...] and [X...]</li>
+            <li>If [...] then [...] Else [...]</li>
+            <li>Join [Alpha...][bravo...][...]</li>
+            <li>Length Of [Alpha...]</li>
+            <li>Letter [...] Of [Alpha...]</li>
+            <li>Letters [...] to [...] of [Alpha...]</li>
+            <li>[Alpha...] contains [a...]</li>
+            <li>format [{0:N1...}][10000 99...][...]</li>
+            <li>Friendly [...] [...]</li>
+            <li>vec [...] [...] [...]</li>
+            <li>[...,...,...] [...]</li>
+            <li>[...,...,...] [...] [...,...,...]</li>
+            <li>fUNK [...]</li>
+            <li>[True]</li>
+            <li>[False]</li>
+        </ol>
+    </section>
+
+    <section id="craft-instructions">
+        <h2>3. Craft Instructions</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>Activate Stage</li>
+            <li>Set [Throttle] to [...]</li>
+            <li>Set craft [pitch] to [...]</li>
+            <li>Target Node [...]</li>
+            <li>Set activation group [...] to [True or False]</li>
+            <li>Lock heading on [...]</li>
+            <li>Lock heading on vector [...,...,...]</li>
+            <li>Set time mode to [...]</li>
+            <li>Set camera [...] to [...]</li>
+            <li>Set part [...] [...] to [...]</li>
+            <li>Switch to craft [...]</li>
+            <li>Beep [...] Hz at [...] volume for [...] seconds</li>
+            <li>Frequency of [C#...] octave [...]</li>
+        </ol>
+    </section>
+
+    <section id="craft-information">
+        <h2>4. Craft Information</h2>
+        <div class="note">Veja Convenções de Notação. Todos os itens são sensores.</div>
+        <ol type="A">
+            <li>Altitude [...]</li>
+            <li>Orbit [...]</li>
+            <li>Atmosphere [...]</li>
+            <li>Performance [...]</li>
+            <li>Fuel [...]</li>
+            <li>Nav [...]</li>
+            <li>Velocity [...]</li>
+            <li>Input [...]</li>
+            <li>Misc [...]</li>
+            <li>Time [...]</li>
+            <li>Name of [...]</li>
+            <li>Activation group [...]</li>
+            <li>Convert [...,...,...] to lat/long/AGL</li>
+            <li>Convert [...,...,...] to lat/long/ASL</li>
+            <li>Convert [...,...,...] to position</li>
+            <li>Convert [...,...,...] to position over sea</li>
+            <li>Get terrain [...] at lat/long [...,...,...]</li>
+            <li>Cast a ray from [...,...,...] towards [...,...,...]</li>
+            <li>Planet [...] [...]</li>
+            <li>part [...] [...]</li>
+            <li>part ID of [...]</li>
+            <li>part [...] [...] [...,...,...]</li>
+            <li>Craft [...] [...]</li>
+            <li>Craft ID of [...]</li>
+            <li>True</li>
+            <li>False</li>
+        </ol>
+    </section>
+
+    <section id="events">
+        <h2>5. Events</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>on start |</li>
+            <li>on [part] collide with [other] at [Velocity] and [impulse] |</li>
+            <li>on [part...] exploded |</li>
+            <li>on [craftA] and [CraftB] Docked |</li>
+            <li>on enter [planet...] SOI |</li>
+            <li>Receive [message...] with [data...] |</li>
+            <li>Broadcast [...] with data [...]</li>
+            <li>Broadcast [...] with data [...] of craft</li>
+            <li>Broadcast [...] with data [...] to nearby crafts</li>
+        </ol>
+    </section>
+
+    <section id="variables">
+        <h2>6. Variables</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>Set Variable [...] to [...]</li>
+            <li>Change variable [...] by [...]</li>
+            <li>Set variable [...] to user input [message text...]</li>
+            <li>|| (opção do jogo) CREATE VARIABLE</li>
+        </ol>
+    </section>
+
+    <section id="lists">
+        <h2>7. List</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>Add [item...] to [...]</li>
+            <li>Insert [item...] at [...] in [...]</li>
+            <li>Remove [...] from [...]</li>
+            <li>Set [...] in [...] to [items...]</li>
+            <li>Remove all from [...]</li>
+            <li>sort [...]</li>
+            <li>Reverse [...]</li>
+            <li>Set list [...] to [Create list from [...,...,...]]</li>
+            <li>Item [...] in [...]</li>
+            <li>Length Of [...]</li>
+            <li>Index of [item...] in list [...]</li>
+            <li>|| (opção do jogo) CREATE LIST VARIABLE</li>
+        </ol>
+    </section>
+
+    <section id="custom-expressions">
+        <h2>8. Custom Expressions</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>|| (opção do jogo) CREATE CUSTOM EXPRESSION</li>
+        </ol>
+    </section>
+
+    <section id="custom-instructions">
+        <h2>9. Custom Instructions</h2>
+        <div class="note">Veja Convenções de Notação.</div>
+        <ol type="A">
+            <li>|| (opção do jogo) CREATE CUSTOM INSTRUCTIONS</li>
+        </ol>
+    </section>
+
+    <section id="subdivisions">
+        <h2>10. Subdivisões Detalhadas</h2>
+        <div class="subdivision">
+            <h3>Operators: [...] of [...]</h3>
+            <ol type="A">
+                <li>[ABS] of [...]: Returns the absolute value of the number.</li>
+                <li>[Floor]: Returns largest integer smaller than or equal to the number.</li>
+                <li>[Ceiling]: Returns smallest integer larger than or equal to the number.</li>
+                <li>[Round]: Rounds the number to the closest integer.</li>
+                <li>[Sqrt]: Calculates the square root of the number.</li>
+                <li>[Sin]: Calculates the sine of the number.</li>
+                <li>[Cos]: Calculates the cosine of the number.</li>
+                <li>[Tan]: Calculates the tangent of the number.</li>
+                <li>[Asin]: Calculates the arc-sine of the number, in radians.</li>
+                <li>[Acos]: Calculates the arc-cosine of the number, in radians.</li>
+                <li>[Atan]: Calculates the arc-tangent of the number, in radians.</li>
+                <li>[Ln]: Calculates the natural logarithm of the number.</li>
+                <li>[Log]: Calculates the logarithm base 10 of the number.</li>
+                <li>[Deg2rad]: Converts the number from degrees to radians.</li>
+                <li>[Rad2deg]: Converts the number from radians to degrees.</li>
+            </ol>
+            <h3>Friendly [...] [...]</h3>
+            <ol type="A">
+                <li>[Acceleration]: The acceleration in m/s² as text formatted in a user-friendly way.</li>
+                <li>[Angular Velocity]: The angular velocity in degrees per second as text formatted in a user-friendly way.</li>
+                <li>[Coordinate]: The latitude and longitude given a Lat, lon, AGL vector. AGL will be included if not 0.</li>
+                <li>[Density]: The density in kg/m³ as text formatted in a user-friendly way.</li>
+                <li>[Distance]: The distance in meters as text formatted in a user-friendly way.</li>
+                <li>[Energy]: The energy in Joules as text formatted in a user-friendly way.</li>
+                <li>[Force]: The force in Newtons as text formatted in a user-friendly way.</li>
+                <li>[Specific Impulse]: The ISP in seconds as text formatted in a user-friendly way.</li>
+                <li>[Mass]: The mass in kg as text formatted in a user-friendly way.</li>
+                <li>[Power]: The power in Watts as text formatted in a user-friendly way.</li>
+                <li>[Pressure]: The pressure in Pascals as text formatted in a user-friendly way.</li>
+                <li>[Temperature]: The temperature in Kelvin as text formatted in a user-friendly way.</li>
+                <li>[Time]: The time as text formatted in a user-friendly way showing a unique unit with decimal values.</li>
+                <li>[Time (date)]: The time as text formatted in a user-friendly way, separating day, hours, minutes, and seconds.</li>
+                <li>[Velocity]: The velocity in m/s as text formatted in a user-friendly way.</li>
+            </ol>
+            <h3>[...,...,...] [...]</h3>
+            <ol type="A">
+                <li>[X]: Returns the X component of the vector.</li>
+                <li>[Y]: Returns the Y component of the vector.</li>
+                <li>[Z]: Returns the Z component of the vector.</li>
+                <li>[Length]: Returns the magnitude/length of the vector.</li>
+                <li>[Norm]: Returns a vector in the same direction, but ensures its length is 1.</li>
+            </ol>
+            <h3>[...,...,...] [...] [...,...,...]</h3>
+            <ol type="A">
+                <li>[Angle]: Calculates the angle between two vectors in degrees.</li>
+                <li>[Clamp]: Clamps the magnitude of the left vector to the magnitude of the right vector or constant number.</li>
+                <li>[Cross]: Calculates the cross product of the two vectors.</li>
+                <li>[Dot]: Calculates the dot product of the two vectors.</li>
+                <li>[Dist]: Calculates the distance between the two vectors.</li>
+                <li>[Min]: Returns a vector made of the minimum components of each vector.</li>
+                <li>[Max]: Returns a vector made of the maximum components of each vector.</li>
+                <li>[Project]: Projects the left vector onto the right vector.</li>
+                <li>[Scale]: Multiplies two vectors component-wise.</li>
+            </ol>
+            <h3>B) Set [...] to (...)</h3>
+            <ol type="A">
+                <li>[Roll]: Sets the craft's roll input.</li>
+                <li>[Pitch]: Sets craft's pitch input.</li>
+                <li>[Yaw]: Sets the craft's Yaw input.</li>
+                <li>[Throttle]: Sets the craft's Throttle input.</li>
+                <li>[Brake]: Sets the craft's Brake input.</li>
+                <li>[Slider 1]: Sets the craft's Slider 1 input.</li>
+                <li>[Slider 2]: Sets the craft's Slider 2 input.</li>
+                <li>[Slider 3]: Sets the craft's Slider 3 input.</li>
+                <li>[Slider 4]: Sets the craft's Slider 4 input.</li>
+                <li>[Translate ForWard]: Sets the craft's translate ForWard input.</li>
+                <li>[Translate Right]: Sets the craft's translate Right input.</li>
+                <li>[Translate Up]: Sets the craft's translate Up input.</li>
+                <li>[Translate Mode]: Zero disables and neon-zero enables translation mode.</li>
+            </ol>
+            <h3>C) Set craft [...] to (...)</h3>
+            <ol type="A">
+                <li>[Heading]: Set the nav sphere's target heading in degrees.</li>
+                <li>[Pitch]: Set the nav sphere's target pitch in degrees.</li>
+                <li>[Pitch IDs]: Set the PID values for the pitch axis.</li>
+                <li>[Roll PIDs]: Set the PID values for the roll axis in plane mode.</li>
+            </ol>
+            <h3>F) Lock heading on [...]</h3>
+            <ol type="A">
+                <li>[None]: Unlock current heading.</li>
+                <li>[Prograde]: Lock heading on velocity prograde.</li>
+                <li>[Retrograde]: Lock heading on velocity retrograde.</li>
+                <li>[Target]: Lock heading on direction to target.</li>
+                <li>[Burn Node]: Lock heading on direction required for current burn node.</li>
+                <li>[Current]: Lock heading on craft's current direction.</li>
+            </ol>
+            <h3>H) Set time mode to [...]</h3>
+            <ol type="A">
+                <li>[Paused]: Paused</li>
+                <li>[Slowmotion]: Slowmotion</li>
+                <li>[Normal]: Normal</li>
+                <li>[Fastforward]: Fastforward</li>
+                <li>[TimeWarp 1]: TimeWarp 1</li>
+                <li>[TimeWarp 2]: TimeWarp 2</li>
+                <li>[TimeWarp 3]: TimeWarp 3</li>
+                <li>[TimeWarp 4]: TimeWarp 4</li>
+                <li>[TimeWarp 5]: TimeWarp 5</li>
+                <li>[TimeWarp 6]: TimeWarp 6</li>
+                <li>[TimeWarp 7]: TimeWarp 7</li>
+                <li>[TimeWarp 8]: TimeWarp 8</li>
+                <li>[TimeWarp 9]: TimeWarp 9</li>
+                <li>[TimeWarp 10]: TimeWarp 10</li>
+            </ol>
+            <h3>I) Set camera [...] to (...)</h3>
+            <ol type="A">
+                <li>[X rotation]: Rotates the camera up and down.</li>
+                <li>[Y rotation]: Rotates the camera left and right.</li>
+                <li>[Tilt]: Rotates the camera around its viewing axis.</li>
+                <li>[Zoom]: Sets the distance of the camera from the target in meters.</li>
+                <li>[Camera mode]: Sets the current camera mode by name.</li>
+                <li>[Camera Index]: Sets the current mode by index.</li>
+                <li>[Target Offset]: Offset the position of the camera target in craft space.</li>
+            </ol>
+            <h3>J) Set part (...) [...] to (...)</h3>
+            <ol type="A">
+                <li>[Activated]: Sets the activation state of the part.</li>
+                <li>[Focused]: If set to true, focuses the camera on the part, otherwise unfocuses from the part.</li>
+                <li>[Name]: Sets the name of the part with the specified ID.</li>
+                <li>[Explode]: Explode the part with the specified amount of power from 0 to 1. 0 just causes the part to fall without explosion. 1 is maximum explosion power.</li>
+                <li>[Fuel Transfer]: Sets the fuel transfer node to drain if <0, none if 0 or fill >0.</li>
+            </ol>
+        </div>
+    </section>
+</body>
+</html>
